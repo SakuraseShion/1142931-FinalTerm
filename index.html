@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1142931-FinalTerm 九路圍棋 · 9×9 Go</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-kaya show-atari">
+
+<!-- ==========================================
+     遊戲封面 (Editorial Folio Start Screen)
+     ========================================== -->
+<div class="start-screen" id="startScreen">
+    <div class="start-folio">
+        <div class="folio-brand">
+            <div class="seal-stamp" aria-hidden="true">九路</div>
+            <div class="folio-kicker">1142931-FINALTERM · WEIQI</div>
+            <h1 class="start-title">九路圍棋</h1>
+            <p class="start-desc">台灣圍棋數目法規則，黑貼六目半（6.5 目）。<br>於方寸九路之間，落子、提吃、尋劫、標記死子與點目。</p>
+            <div class="folio-rule-meta">
+                <span>執黑先手</span>
+                <span class="meta-sep">/</span>
+                <span>禁自殺與打劫回提</span>
+                <span class="meta-sep">/</span>
+                <span>手動標記死子點目</span>
+            </div>
+        </div>
+
+        <div class="folio-setup">
+            <div class="setup-section">
+                <div class="setup-label">選擇棋具材質</div>
+                <div class="theme-selector">
+                    <button class="theme-option active" data-theme="theme-kaya">
+                        <div class="swatch-preview swatch-kaya">
+                            <span class="mini-disc kaya-b"></span>
+                            <span class="mini-disc kaya-w"></span>
+                        </div>
+                        <div class="opt-text">
+                            <span class="opt-name">本榧古盤</span>
+                            <span class="opt-sub">那智螺鈿 · 日向蛤貝</span>
+                        </div>
+                    </button>
+
+                    <button class="theme-option" data-theme="theme-porcelain">
+                        <div class="swatch-preview swatch-porcelain">
+                            <span class="mini-disc porc-b"></span>
+                            <span class="mini-disc porc-w"></span>
+                        </div>
+                        <div class="opt-text">
+                            <span class="opt-name">汝窯天青</span>
+                            <span class="opt-sub">油滴天目 · 冰裂青瓷</span>
+                        </div>
+                    </button>
+
+                    <button class="theme-option" data-theme="theme-obsidian">
+                        <div class="swatch-preview swatch-obsidian">
+                            <span class="mini-disc obs-b"></span>
+                            <span class="mini-disc obs-w"></span>
+                        </div>
+                        <div class="opt-text">
+                            <span class="opt-name">黑漆金繕</span>
+                            <span class="opt-sub">蒔繪黑漆 · 金繕古玉</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="setup-section">
+                <div class="difficulty-selector">
+                    <span class="diff-label">對弈棋力</span>
+                    <div class="diff-group">
+                        <button class="diff-btn" data-level="1">入門</button>
+                        <button class="diff-btn active" data-level="2">進階</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="start-play-btn" id="btnStartGame">
+                <span>入座開局</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================
+     主對弈桌面 (Tabletop Workspace)
+     ========================================== -->
+<main class="tabletop">
+    <!-- 左側主舞台：立體實體棋盤 -->
+    <section class="board-stage" aria-label="九路圍棋盤">
+        <div class="board-frame" id="boardFrame">
+            <div class="go-board" id="goBoard">
+                <svg class="grid-svg" id="gridSvg" viewBox="0 0 960 960"></svg>
+                <div class="territory-layer" id="territoryLayer"></div>
+                <div class="intersections-layer" id="intersectionsLayer"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 右側對局資訊與操作面板 -->
+    <aside class="side-panel">
+        <header class="panel-header">
+            <div class="title-group">
+                <div class="title-row">
+                    <span class="mini-seal" aria-hidden="true">弈</span>
+                    <h1>九路圍棋</h1>
+                </div>
+                <span class="subtitle" id="subTitle">本榧古盤 · 台灣規則貼 6.5 目</span>
+            </div>
+            <button class="home-link-btn" id="btnHome" title="返回主畫面">封面</button>
+        </header>
+
+        <div class="panel-divider"></div>
+
+        <!-- 雙方棋手與提子狀態 -->
+        <section class="players-section">
+            <div class="turn-header">
+                <span class="turn-indicator" id="turnBadge">第 1 手 · 黑棋</span>
+                <span class="komi-tag">貼 6.5 目</span>
+            </div>
+
+            <div class="scoreboard">
+                <div class="score-box active-turn" id="boxBlack">
+                    <div class="disc-badge black-badge"></div>
+                    <div class="score-info">
+                        <span class="score-label" id="labelBlack">玩家 · 黑石</span>
+                        <span class="score-sub" id="capBlack">提子 0</span>
+                    </div>
+                </div>
+
+                <div class="score-box" id="boxWhite">
+                    <div class="disc-badge white-badge"></div>
+                    <div class="score-info">
+                        <span class="score-label" id="labelWhite">電腦 · 白石</span>
+                        <span class="score-sub" id="capWhite">提子 0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 對局狀態提示 -->
+        <div class="status-bar" id="statusBar" role="status" aria-live="polite">請點擊盤面交叉點落子</div>
+
+        <!-- 主要對弈操作 -->
+        <section class="actions-section">
+            <div class="action-buttons">
+                <button class="action-btn btn-secondary" id="btnUndo" disabled>悔棋</button>
+                <button class="action-btn btn-secondary" id="btnPass">虛手</button>
+                <button class="action-btn btn-secondary" id="btnRestart">重開</button>
+                <button class="action-btn btn-primary" id="btnScore">點目結算</button>
+            </div>
+        </section>
+
+        <div class="panel-divider"></div>
+
+        <!-- 棋具與偏好設定 -->
+        <section class="settings-section">
+            <div class="settings-title">對局設定</div>
+            <div class="controls-grid">
+                <button class="icon-btn" id="btnTheme">主題：本榧</button>
+                <button class="icon-btn" id="btnAiLevel">棋力：進階</button>
+                <button class="icon-btn" id="btnAtariHint">叫吃：開</button>
+                <button class="icon-btn" id="btnMoveNum">手數：關</button>
+                <button class="icon-btn" id="btnBgm">音樂：開</button>
+                <button class="icon-btn" id="btnSound">音效：開</button>
+            </div>
+        </section>
+
+        <footer class="footer-note">
+            台灣規則數目法（黑貼 6.5 目）· 點目時可點擊棋子標記死子
+        </footer>
+    </aside>
+</main>
+
+<!-- 外部背景音樂 -->
+<audio id="bgmAudio" loop preload="auto">
+    <source src="bgm.mp3" type="audio/mpeg">
+    <source src="bgm.wav" type="audio/wav">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1190 @@
+/* ==========================================
+   字體與全域基礎變數
+   ========================================== */
+:root {
+    --font-serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', 'Source Han Serif TC', serif;
+    --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, sans-serif;
+    --seal-red: #b83b34;
+    --seal-red-soft: rgba(184, 59, 52, 0.16);
+}
+
+/* ==========================================
+   主題一：本榧木盤（Kaya & Nachi Slate）
+   ========================================== */
+:root,
+body.theme-kaya {
+    --table-bg: #16120f;
+    --table-glow: radial-gradient(circle at 38% 45%, rgba(92, 66, 38, 0.28) 0%, rgba(22, 18, 15, 0.92) 72%);
+    --panel-bg: #1f1a16;
+    --panel-elevated: #27211c;
+    --hairline: rgba(235, 215, 185, 0.12);
+    --hairline-strong: rgba(235, 215, 185, 0.24);
+
+    --board-surface: linear-gradient(145deg, #e2b76d 0%, #d4a152 52%, #c48d3f 100%);
+    --board-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.14' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.38  0 0 0 0 0.22  0 0 0 0 0.06  0 0 0 0.085 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+    --board-rim-top: #b37e35;
+    --board-rim-side: #7d521d;
+    --board-thickness: #5c3a11;
+    --line-color: #24160a;
+    --coord-color: rgba(36, 22, 10, 0.56);
+
+    --text-main: #f3ede2;
+    --text-sub: #a39583;
+    --text-muted: #786b5c;
+    --accent-color: #c84b3c;
+    --accent-hover: #d85748;
+    --accent-text: #fbf7f0;
+    --ghost-stone: rgba(36, 22, 10, 0.24);
+}
+
+/* ==========================================
+   主題二：汝窯天青（Ru Celadon & Tenmoku）
+   ========================================== */
+body.theme-porcelain {
+    --table-bg: #0c141c;
+    --table-glow: radial-gradient(circle at 38% 45%, rgba(45, 95, 92, 0.24) 0%, rgba(12, 20, 28, 0.95) 72%);
+    --panel-bg: #111c24;
+    --panel-elevated: #17252f;
+    --hairline: rgba(176, 212, 204, 0.14);
+    --hairline-strong: rgba(176, 212, 204, 0.28);
+
+    --board-surface: linear-gradient(148deg, #e1ebe5 0%, #cfddd6 52%, #bdd0c7 100%);
+    --board-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg stroke='%231a3a35' stroke-opacity='0.09' stroke-width='0.9' fill='none'%3E%3Cpath d='M0 38 L52 55 L98 28 L156 62 L220 44'/%3E%3Cpath d='M52 55 L44 118 L92 148 L142 122 L156 62'/%3E%3Cpath d='M98 28 L112 0 M142 122 L195 162 L220 154'/%3E%3Cpath d='M0 156 L44 118 M92 148 L78 220 M195 162 L182 220'/%3E%3C/g%3E%3C/svg%3E");
+    --board-rim-top: #aec2b8;
+    --board-rim-side: #758e83;
+    --board-thickness: #4c6259;
+    --line-color: #193833;
+    --coord-color: rgba(25, 56, 51, 0.58);
+
+    --text-main: #eef5f2;
+    --text-sub: #95afa8;
+    --text-muted: #607a74;
+    --accent-color: #3a8278;
+    --accent-hover: #47998d;
+    --accent-text: #f4faf8;
+    --ghost-stone: rgba(25, 56, 51, 0.22);
+}
+
+/* ==========================================
+   主題三：黑漆金繕（Roiro Urushi & Kintsugi）
+   ========================================== */
+body.theme-obsidian {
+    --table-bg: #090809;
+    --table-glow: radial-gradient(circle at 38% 45%, rgba(196, 150, 72, 0.12) 0%, rgba(9, 8, 9, 0.96) 70%);
+    --panel-bg: #141113;
+    --panel-elevated: #1c171a;
+    --hairline: rgba(218, 178, 98, 0.14);
+    --hairline-strong: rgba(218, 178, 98, 0.3);
+
+    --board-surface: linear-gradient(150deg, #211b1e 0%, #161214 55%, #0f0c0e 100%);
+    --board-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cpath d='M-10 86 Q 74 72 132 128 T 268 178 L 330 202' stroke='%23d4a94e' stroke-opacity='0.14' stroke-width='1.1' fill='none'/%3E%3Cpath d='M132 128 Q 148 186 118 248' stroke='%23d4a94e' stroke-opacity='0.1' stroke-width='0.8' fill='none'/%3E%3C/svg%3E");
+    --board-rim-top: #59472a;
+    --board-rim-side: #322717;
+    --board-thickness: #17120b;
+    --line-color: #cfa553;
+    --coord-color: rgba(207, 165, 83, 0.6);
+
+    --text-main: #f5f0e6;
+    --text-sub: #a69c8e;
+    --text-muted: #6f665a;
+    --accent-color: #c99d49;
+    --accent-hover: #dab05b;
+    --accent-text: #120f0b;
+    --ghost-stone: rgba(207, 165, 83, 0.26);
+}
+
+/* ==========================================
+   Reset & Base
+   ========================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--table-bg);
+    background-image: var(--table-glow);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 24px;
+    transition: background-color 0.35s ease, color 0.3s ease;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    color: inherit;
+}
+
+/* ==========================================
+   遊戲封面 (Editorial Folio Start Screen)
+   ========================================== */
+.start-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 9, 8, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 100;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.start-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.start-folio {
+    width: 100%;
+    max-width: 820px;
+    max-height: 92dvh;
+    overflow-y: auto;
+    background: var(--panel-bg);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 6px;
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.68);
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s;
+}
+
+.start-screen.hidden .start-folio {
+    transform: translateY(10px) scale(0.985);
+}
+
+/* 左側：書卷題頭與印信 */
+.folio-brand {
+    padding: 40px 36px;
+    border-right: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    background: rgba(0, 0, 0, 0.14);
+}
+
+.seal-stamp {
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--seal-red);
+    color: var(--seal-red);
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 0.95rem;
+    line-height: 1.05;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 3px;
+    margin-bottom: 22px;
+    transform: rotate(-2deg);
+    background: var(--seal-red-soft);
+}
+
+.folio-kicker {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.start-title {
+    font-family: var(--font-serif);
+    font-size: 2.35rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    line-height: 1.15;
+    color: var(--text-main);
+    margin-bottom: 14px;
+}
+
+.start-desc {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--text-sub);
+    margin-bottom: 28px;
+}
+
+.folio-rule-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    width: 100%;
+}
+
+.meta-sep {
+    opacity: 0.45;
+}
+
+/* 右側：棋具材質與開局設定 */
+.folio-setup {
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+}
+
+.setup-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--text-sub);
+    margin-bottom: 10px;
+}
+
+.theme-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.theme-option {
+    width: 100%;
+    background: var(--panel-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    padding: 10px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+}
+
+.theme-option:hover {
+    border-color: var(--hairline-strong);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.theme-option.active {
+    border-color: var(--accent-color);
+    box-shadow: inset 3px 0 0 var(--accent-color);
+}
+
+.swatch-preview {
+    width: 56px;
+    height: 36px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.swatch-kaya {
+    background: linear-gradient(135deg, #e0b467, #c28a3d);
+}
+.swatch-porcelain {
+    background: linear-gradient(135deg, #dfeae3, #bed1c8);
+}
+.swatch-obsidian {
+    background: linear-gradient(135deg, #231c1f, #110d0f);
+    box-shadow: inset 0 0 0 1px rgba(207, 165, 83, 0.4);
+}
+
+.mini-disc {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.mini-disc.kaya-b {
+    background:
+        radial-gradient(circle at 72% 72%, rgba(116, 178, 168, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 32% 28%, #4b4b50, #121214 78%);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+}
+.mini-disc.kaya-w {
+    background: radial-gradient(circle at 32% 28%, #ffffff, #e6dcc8 85%);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+.mini-disc.porc-b {
+    background:
+        radial-gradient(circle at 32% 28%, #1e242b 0%, #0e1318 65%, #3d2c1e 100%);
+    border: 1px solid rgba(168, 130, 82, 0.6);
+}
+.mini-disc.porc-w {
+    background: radial-gradient(circle at 35% 32%, #f9fbf9, #d5e2db 85%);
+    border: 1.5px solid #2b6258;
+}
+.mini-disc.obs-b {
+    background:
+        radial-gradient(circle at 68% 34%, rgba(218, 178, 98, 0.55) 0%, transparent 28%),
+        #161214;
+    border: 1px solid #cfa553;
+}
+.mini-disc.obs-w {
+    background:
+        linear-gradient(122deg, transparent 44%, rgba(201, 157, 73, 0.85) 48%, rgba(201, 157, 73, 0.85) 52%, transparent 56%),
+        radial-gradient(circle at 35% 32%, #faf7ef, #d6cebe 85%);
+    border: 1px solid #a88746;
+}
+
+.opt-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.opt-name {
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-main);
+}
+
+.opt-sub {
+    font-size: 0.74rem;
+    color: var(--text-sub);
+}
+
+.difficulty-selector {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--panel-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+}
+
+.diff-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-sub);
+}
+
+.diff-group {
+    display: flex;
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 3px;
+    border-radius: 3px;
+}
+
+.diff-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-sub);
+    padding: 5px 14px;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.diff-btn.active {
+    background: var(--accent-color);
+    color: var(--accent-text);
+}
+
+.start-play-btn {
+    width: 100%;
+    padding: 13px 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: var(--accent-color);
+    color: var(--accent-text);
+    font-family: var(--font-serif);
+    font-size: 1.04rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.start-play-btn:hover {
+    background: var(--accent-hover);
+}
+
+.start-play-btn:active {
+    transform: translateY(1px);
+}
+
+/* ==========================================
+   主對弈桌面 (Desktop Two-Column Studio)
+   ========================================== */
+.tabletop {
+    width: 100%;
+    max-width: 1020px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 32px;
+    align-items: center;
+}
+
+/* 左側棋盤舞台 */
+.board-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* 實體立體棋盤 (具盤面厚度與木/瓷/石紋理) */
+.board-frame {
+    width: 100%;
+    max-width: min(100%, calc(100dvh - 56px), 620px);
+    aspect-ratio: 1 / 1;
+    background-image: var(--board-grain), var(--board-surface);
+    border: 1px solid var(--board-rim-top);
+    border-bottom: 10px solid var(--board-thickness);
+    border-radius: 4px;
+    padding: 8px;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.12),
+        0 22px 48px rgba(0, 0, 0, 0.62),
+        0 6px 14px rgba(0, 0, 0, 0.4);
+    position: relative;
+    transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+body.theme-porcelain .board-frame {
+    box-shadow:
+        inset 0 0 0 1px rgba(28, 61, 122, 0.12),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9),
+        0 22px 48px rgba(4, 10, 24, 0.68),
+        0 6px 14px rgba(4, 10, 24, 0.45);
+}
+
+.board-frame.shake-error {
+    animation: shakeBoard 0.3s ease;
+}
+
+@keyframes shakeBoard {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-4px); }
+    75%      { transform: translateX(4px); }
+}
+
+.go-board {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.grid-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.grid-line {
+    stroke: var(--line-color);
+    stroke-width: 2.4;
+    stroke-linecap: square;
+    opacity: 0.88;
+}
+
+.grid-border {
+    stroke: var(--line-color);
+    stroke-width: 4.2;
+    fill: none;
+}
+
+.star-dot {
+    fill: var(--line-color);
+}
+
+.coord-text {
+    fill: var(--coord-color);
+    font-size: 20px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: central;
+    font-family: var(--font-sans);
+    letter-spacing: 0.04em;
+}
+
+/* 交叉點與領地層對齊內部網格 (邊距 3.125%) */
+.territory-layer,
+.intersections-layer {
+    position: absolute;
+    inset: 3.125%;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+}
+
+.territory-layer {
+    z-index: 6;
+    pointer-events: none;
+}
+
+.intersections-layer {
+    z-index: 3;
+}
+
+.terr-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.terr-mark {
+    width: 30%;
+    height: 30%;
+    border-radius: 2px;
+    animation: popTerr 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes popTerr {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+.terr-mark.terr-black {
+    background: rgba(16, 16, 20, 0.68);
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.terr-mark.terr-white {
+    background: rgba(252, 251, 248, 0.76);
+    border: 1.5px solid rgba(20, 20, 24, 0.62);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.intersection {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.intersection.occupied {
+    cursor: default;
+}
+
+.intersection:not(.occupied):hover::before {
+    content: "";
+    width: 78%;
+    height: 78%;
+    border-radius: 50%;
+    background: var(--ghost-stone);
+    pointer-events: none;
+    transition: transform 0.12s ease;
+}
+
+/* 點目確認模式：改為點擊盤面棋子切換死活 */
+body.scoring-mode .intersection:not(.occupied) {
+    cursor: default;
+}
+
+body.scoring-mode .intersection:not(.occupied):hover::before {
+    display: none;
+}
+
+body.scoring-mode .intersection.occupied {
+    cursor: pointer;
+}
+
+body.scoring-mode .intersection.occupied:hover .stone {
+    transform: scale(0.95);
+    filter: brightness(1.08);
+}
+
+.ko-mark {
+    width: 36%;
+    height: 36%;
+    border: 2px solid #c83e37;
+    border-radius: 1px;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+/* ==========================================
+   棋子工藝材質與立體投影
+   ========================================== */
+.stone {
+    width: 87%;
+    height: 87%;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.stone.just-placed {
+    animation: stoneDrop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes stoneDrop {
+    0%   { transform: scale(1.12) translateY(-2px); opacity: 0.85; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.ripple-ring {
+    position: absolute;
+    width: 87%;
+    height: 87%;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-color);
+    pointer-events: none;
+    z-index: 2;
+    animation: rippleExpand 0.42s ease-out forwards;
+}
+
+@keyframes rippleExpand {
+    0%   { transform: scale(0.95); opacity: 0.55; }
+    100% { transform: scale(1.52); opacity: 0; }
+}
+
+.stone.captured-poof {
+    animation: captureVanish 0.26s ease-in forwards;
+}
+
+@keyframes captureVanish {
+    0%   { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.25); opacity: 0; }
+}
+
+/* 標記為死子：半透明顯示並略為內縮 */
+.stone.dead-stone {
+    opacity: 0.34;
+    filter: saturate(0.4);
+    transform: scale(0.92);
+    transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease;
+}
+
+/* 棋子中央手數顯示（預設隱藏，開啟 show-move-numbers 時顯示） */
+.stone-move-num {
+    display: none;
+    font-size: clamp(9px, 1.55vw, 13px);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    z-index: 5;
+}
+
+body.show-move-numbers .stone-move-num {
+    display: block;
+}
+
+.stone-black .stone-move-num {
+    color: rgba(250, 248, 244, 0.92);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.stone-white .stone-move-num {
+    color: rgba(20, 20, 24, 0.88);
+}
+
+/* 開啟手數顯示時，以朱紅色數字標示最新一手，避免與空心圓環重疊 */
+body.show-move-numbers .stone.last-move::after {
+    display: none;
+}
+
+body.show-move-numbers .stone-black.last-move .stone-move-num {
+    color: #f87171;
+}
+
+body.show-move-numbers .stone-white.last-move .stone-move-num {
+    color: #c83e37;
+}
+
+/* 叫吃 (Atari: 僅剩 1 口氣) 邊緣警示環 */
+body.show-atari .stone.in-atari::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid #dc352e;
+    opacity: 0.92;
+}
+
+/* 最新一手落子：經典圍棋空心圓環標記 */
+.stone.last-move::after {
+    content: "";
+    position: absolute;
+    width: 36%;
+    height: 36%;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.82);
+    background: transparent;
+}
+
+.stone.stone-white.last-move::after {
+    border-color: rgba(24, 24, 27, 0.72);
+}
+
+/* [主題一] 本榧古盤：那智螺鈿黑石 & 日向蛤貝白石 */
+body.theme-kaya .stone-black {
+    background:
+        conic-gradient(from 130deg at 52% 52%, transparent 0deg, rgba(120, 190, 178, 0.16) 28deg, rgba(188, 152, 210, 0.12) 52deg, transparent 82deg),
+        radial-gradient(circle at 34% 28%, #4a4a50 0%, #1c1c1f 46%, #0b0b0d 100%);
+    box-shadow:
+        2px 4px 6px rgba(18, 10, 2, 0.58),
+        0 1px 2px rgba(0, 0, 0, 0.45),
+        inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+body.theme-kaya .stone-white {
+    background:
+        repeating-radial-gradient(circle at 20% 24%, rgba(160, 142, 114, 0.13) 0px, rgba(160, 142, 114, 0.13) 1.5px, transparent 1.5px, transparent 4.5px),
+        radial-gradient(circle at 34% 28%, #ffffff 0%, #f6f0e4 62%, #d9ceb9 100%);
+    box-shadow:
+        2px 4px 6px rgba(18, 10, 2, 0.42),
+        0 1px 2px rgba(0, 0, 0, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+/* [主題二] 汝窯天青：油滴天目窯變子 & 手繪天青白瓷 */
+body.theme-porcelain .stone-black {
+    background:
+        radial-gradient(circle at 65% 68%, rgba(196, 132, 68, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 30% 28%, #2a3441 0%, #12171e 52%, #090b0f 100%);
+    border: 1px solid rgba(186, 140, 86, 0.55);
+    box-shadow:
+        inset 0 0 0 2.5px rgba(14, 18, 24, 0.75),
+        inset 0 0 0 3.5px rgba(176, 128, 74, 0.28),
+        2px 4px 7px rgba(12, 26, 24, 0.42);
+}
+
+body.theme-porcelain .stone-white {
+    background:
+        conic-gradient(from 210deg at 50% 50%, rgba(43, 98, 88, 0.12) 0deg, transparent 90deg, rgba(43, 98, 88, 0.08) 210deg, transparent 360deg),
+        radial-gradient(circle at 34% 30%, #fcfefd 0%, #e7f0eb 68%, #c7d8cf 100%);
+    border: 1.5px solid #2b6258;
+    box-shadow:
+        inset 0 0 0 2.5px rgba(252, 254, 253, 0.9),
+        inset 0 0 0 4px rgba(58, 130, 120, 0.32),
+        2px 4px 6px rgba(12, 26, 24, 0.25);
+}
+
+/* [主題三] 黑漆金繕：蒔繪金粉黑漆 & 金繕修補古玉 */
+body.theme-obsidian .stone-black {
+    background:
+        radial-gradient(circle at 72% 30%, rgba(226, 186, 98, 0.75) 0%, rgba(226, 186, 98, 0.15) 14%, transparent 32%),
+        radial-gradient(circle at 60% 24%, rgba(226, 186, 98, 0.55) 0%, transparent 10%),
+        radial-gradient(circle at 34% 28%, #2d2529 0%, #161114 58%, #0b080a 100%);
+    border: 1.5px solid #cfa553;
+    box-shadow:
+        inset 0 1px 2px rgba(255, 240, 210, 0.14),
+        2px 4px 7px rgba(0, 0, 0, 0.72);
+}
+
+body.theme-obsidian .stone-white {
+    background:
+        linear-gradient(126deg, transparent 43%, rgba(207, 165, 83, 0.9) 47.5%, rgba(242, 214, 146, 0.95) 50%, rgba(180, 134, 52, 0.85) 52.5%, transparent 57%),
+        radial-gradient(circle at 34% 28%, #fdfbf5 0%, #efe9da 66%, #cfc5b0 100%);
+    border: 1.5px solid #a6823e;
+    box-shadow:
+        2px 4px 7px rgba(0, 0, 0, 0.62),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================
+   右側對局資訊與操作面板
+   ========================================== */
+.side-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.title-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 4px;
+}
+
+.mini-seal {
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--seal-red);
+    color: var(--seal-red);
+    background: var(--seal-red-soft);
+    font-family: var(--font-serif);
+    font-size: 0.72rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.title-group h1 {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+}
+
+.subtitle {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--text-sub);
+    letter-spacing: 0.02em;
+}
+
+.home-link-btn {
+    background: transparent;
+    border: 1px solid var(--hairline-strong);
+    color: var(--text-sub);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+    flex-shrink: 0;
+}
+
+.home-link-btn:hover {
+    color: var(--text-main);
+    border-color: var(--text-sub);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.panel-divider {
+    height: 1px;
+    background: var(--hairline);
+    width: 100%;
+}
+
+/* 雙方棋手與回合指示 */
+.players-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.turn-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.76rem;
+}
+
+.turn-indicator {
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.komi-tag {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.score-box {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    padding: 9px 8px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.score-box.active-turn {
+    border-color: var(--accent-color);
+    box-shadow: inset 0 -2px 0 var(--accent-color);
+}
+
+.disc-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+body.theme-kaya .black-badge {
+    background: radial-gradient(circle at 34% 28%, #48484e, #0c0c0e 80%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+body.theme-kaya .white-badge {
+    background: radial-gradient(circle at 34% 28%, #ffffff, #dfd4be 85%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+body.theme-porcelain .black-badge {
+    background: radial-gradient(circle at 65% 68%, rgba(196, 132, 68, 0.3) 0%, transparent 50%), radial-gradient(circle at 32% 28%, #2a3441, #090b0f 82%);
+    border: 1px solid rgba(186, 140, 86, 0.6);
+}
+body.theme-porcelain .white-badge {
+    background: radial-gradient(circle at 34% 30%, #fcfefd, #c7d8cf 85%);
+    border: 1.5px solid #2b6258;
+}
+body.theme-obsidian .black-badge {
+    background: radial-gradient(circle at 72% 30%, rgba(226, 186, 98, 0.7) 0%, transparent 32%), #161114;
+    border: 1.5px solid #cfa553;
+}
+body.theme-obsidian .white-badge {
+    background: linear-gradient(126deg, transparent 43%, rgba(207, 165, 83, 0.9) 48%, rgba(207, 165, 83, 0.9) 52%, transparent 57%), radial-gradient(circle at 34% 28%, #fdfbf5, #cfc5b0 85%);
+    border: 1.5px solid #a6823e;
+}
+
+.score-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.score-label {
+    font-size: 0.69rem;
+    font-weight: 700;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.score-sub {
+    font-size: 0.72rem;
+    color: var(--text-sub);
+    font-variant-numeric: tabular-nums;
+}
+
+/* 狀態提示列 */
+.status-bar {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.24);
+    border-left: 2.5px solid var(--accent-color);
+    border-radius: 2px;
+    font-size: 0.79rem;
+    line-height: 1.5;
+    color: var(--text-main);
+    white-space: pre-line;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 操作按鈕 */
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.action-btn {
+    padding: 9px 8px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.1s;
+}
+
+.action-btn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.action-btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-secondary {
+    background: var(--panel-elevated);
+    border: 1px solid var(--hairline-strong);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--text-sub);
+}
+
+.btn-primary {
+    grid-column: 1 / -1;
+    background: var(--accent-color);
+    border: 1px solid transparent;
+    color: var(--accent-text);
+    font-family: var(--font-serif);
+    font-size: 0.92rem;
+    letter-spacing: 0.14em;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+}
+
+/* 偏好設定格線 */
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.settings-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+.controls-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: 1px solid var(--hairline);
+    color: var(--text-sub);
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.74rem;
+    font-weight: 600;
+    transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.icon-btn:hover {
+    color: var(--text-main);
+    border-color: var(--hairline-strong);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.footer-note {
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   響應式佈局 (窄視窗與手機)
+   ========================================== */
+@media (max-width: 960px) and (min-width: 761px) {
+    .tabletop {
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: 20px;
+    }
+
+    .board-frame {
+        max-width: min(100%, calc(100dvh - 48px));
+    }
+
+    .side-panel {
+        padding: 16px;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 14px 12px;
+        align-items: flex-start;
+    }
+
+    .tabletop {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+        gap: 16px;
+    }
+
+    .board-frame {
+        max-width: min(100%, 540px);
+        border-bottom-width: 7px;
+    }
+
+    .side-panel {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .start-folio {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+    }
+
+    .folio-brand {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+        padding: 22px 20px 16px;
+    }
+
+    .seal-stamp {
+        margin-bottom: 10px;
+    }
+
+    .start-title {
+        font-size: 1.85rem;
+    }
+
+    .start-desc {
+        margin-bottom: 14px;
+    }
+
+    .folio-setup {
+        padding: 18px 20px 20px;
+        gap: 14px;
+    }
+}
