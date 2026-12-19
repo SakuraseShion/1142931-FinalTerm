@@ -145,6 +145,12 @@
         <!-- 對局狀態提示 -->
         <div class="status-bar" id="statusBar" role="status" aria-live="polite">請點擊盤面交叉點落子</div>
 
+        <!-- 智慧虛手提示（接近終局或對方虛手時顯示） -->
+        <div class="pass-hint" id="passHint" hidden>
+            <span class="pass-hint-dot" aria-hidden="true"></span>
+            <span class="pass-hint-text" id="passHintText"></span>
+        </div>
+
         <!-- 主要對弈操作 -->
         <section class="actions-section">
             <div class="action-buttons">

@@ -82,6 +82,8 @@ const btnUndo = document.getElementById('btnUndo');
 const btnPass = document.getElementById('btnPass');
 const btnScore = document.getElementById('btnScore');
 const btnMoveNum = document.getElementById('btnMoveNum');
+const passHintEl = document.getElementById('passHint');
+const passHintTextEl = document.getElementById('passHintText');
 const bgmAudio = document.getElementById('bgmAudio');
 
 if (bgmAudio) {
@@ -225,6 +227,7 @@ function initGame() {
     btnPass.disabled = false;
 
     clearTerritoryDisplay();
+    hidePassHint();
     renderBoard(null, []);
     updateUI();
 }
@@ -706,6 +709,7 @@ function enterScoringMode(reasonPrefix) {
     btnUndo.disabled = (historyStack.length === 0);
 
     playTone(520, 'sine', 0.1);
+    hidePassHint();
     renderBoard(null, []);
     recalculateAndDisplayScore(false, reasonPrefix);
 }
@@ -842,9 +846,141 @@ function confirmFinalScore() {
     scoringMode = false;
     gameActive = false;
     document.body.classList.remove('scoring-mode');
+    hidePassHint();
     turnBadge.textContent = '終局結算';
     btnScore.textContent = '點目結算';
     recalculateAndDisplayScore(true);
+}
+
+// ==========================================
+// 智慧虛手提示（協助判斷雙方疆界是否已大致底定）
+// ==========================================
+function hidePassHint() {
+    if (passHintEl) passHintEl.hidden = true;
+    if (btnPass) btnPass.classList.remove('pass-suggested');
+}
+
+function showPassHint(message) {
+    if (!passHintEl || !passHintTextEl) return;
+    passHintTextEl.textContent = message;
+    passHintEl.hidden = false;
+    if (btnPass) btnPass.classList.add('pass-suggested');
+}
+
+function analyzePassReadiness() {
+    if (!gameActive || scoringMode || isAiThinking || currentPlayer !== BLACK) {
+        return { shouldSuggest: false, message: '' };
+    }
+
+    // 電腦上一手已虛手：明確提醒新手可虛手進入點目
+    if (consecutivePasses === 1) {
+        return {
+            shouldSuggest: true,
+            message: '對方已虛手。若您覺得雙方疆界差不多定了，直接按「虛手」即可進入點目。'
+        };
+    }
+
+    // 開局前段不主動干擾對弈
+    if (moveCount < 18) {
+        return { shouldSuggest: false, message: '' };
+    }
+
+    // 統計空點歸屬（已單方圍住 vs 雙方共有/未定）與是否仍有叫吃中的棋串
+    let emptyCount = 0;
+    let settledCount = 0;
+    let neutralCount = 0;
+    const visitedEmpty = new Set();
+
+    for (let r = 0; r < BOARD_SIZE; r++) {
+        for (let c = 0; c < BOARD_SIZE; c++) {
+            if (board[r][c] !== EMPTY) continue;
+            emptyCount++;
+            const key = `${r},${c}`;
+            if (visitedEmpty.has(key)) continue;
+
+            const queue = [[r, c]];
+            visitedEmpty.add(key);
+            let regionSize = 0;
+            let touchesBlack = false;
+            let touchesWhite = false;
+
+            while (queue.length > 0) {
+                const [cr, cc] = queue.shift();
+                regionSize++;
+                for (const [dr, dc] of ORTHOGONAL) {
+                    const nr = cr + dr;
+                    const nc = cc + dc;
+                    if (nr < 0 || nr >= BOARD_SIZE || nc < 0 || nc >= BOARD_SIZE) continue;
+                    if (board[nr][nc] === BLACK) touchesBlack = true;
+                    else if (board[nr][nc] === WHITE) touchesWhite = true;
+                    else if (!visitedEmpty.has(`${nr},${nc}`)) {
+                        visitedEmpty.add(`${nr},${nc}`);
+                        queue.push([nr, nc]);
+                    }
+                }
+            }
+
+            if (touchesBlack !== touchesWhite) {
+                settledCount += regionSize;
+            } else {
+                neutralCount += regionSize;
+            }
+        }
+    }
+
+    // 檢查玩家是否還有非真眼且合法的落點
+    let playableMoves = 0;
+    for (let r = 0; r < BOARD_SIZE; r++) {
+        for (let c = 0; c < BOARD_SIZE; c++) {
+            if (board[r][c] !== EMPTY) continue;
+            if (isTrueEye(board, r, c, BLACK)) continue;
+            if (simulateMove(board, r, c, BLACK, koPoint).valid) playableMoves++;
+        }
+    }
+
+    if (playableMoves === 0) {
+        return {
+            shouldSuggest: true,
+            message: '盤面已無合適落點，雙方差不多可以按「虛手」或直接「點目結算」。'
+        };
+    }
+
+    let hasAtari = false;
+    const checked = new Set();
+    for (let r = 0; r < BOARD_SIZE; r++) {
+        for (let c = 0; c < BOARD_SIZE; c++) {
+            const key = `${r},${c}`;
+            if (board[r][c] !== EMPTY && !checked.has(key)) {
+                const grp = getGroupAndLiberties(board, r, c);
+                grp.stones.forEach(([sr, sc]) => checked.add(`${sr},${sc}`));
+                if (grp.liberties.size === 1) hasAtari = true;
+            }
+        }
+    }
+
+    const settledRatio = emptyCount > 0 ? (settledCount / emptyCount) : 1;
+
+    if (moveCount >= 24 && !hasAtari && settledRatio >= 0.75 && neutralCount <= 4) {
+        return {
+            shouldSuggest: true,
+            message: '雙方疆界大致已定，若沒有想爭奪的地方，可以試著按「虛手」準備點目。'
+        };
+    }
+
+    if (moveCount >= 46 && emptyCount <= 28 && neutralCount <= 5) {
+        return {
+            shouldSuggest: true,
+            message: '已進入收官尾聲，若雙方差不多了可按「虛手」進入點目結算。'
+        };
+    }
+
+    return { shouldSuggest: false, message: '' };
+}
+
+function updatePassHint() {
+    const hint = analyzePassReadiness();
+    if (hint.shouldSuggest) showPassHint(hint.message);
+    else hidePassHint();
 }
 
 // ==========================================
@@ -855,7 +991,10 @@ function updateUI(keepStatusText = false) {
     capWhiteEl.textContent = `提子 ${captures[WHITE]}`;
     btnUndo.disabled = (historyStack.length === 0);
 
-    if (!gameActive) return;
+    if (!gameActive) {
+        hidePassHint();
+        return;
+    }
 
     const theme = THEMES[currentThemeIndex];
     if (currentPlayer === BLACK) {
@@ -873,6 +1012,8 @@ function updateUI(keepStatusText = false) {
             statusBar.textContent = '電腦計算落子中...';
         }
     }
+
+    updatePassHint();
 }
 
 function applyTheme(index) {
